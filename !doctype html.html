@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد ميادة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --pink-dark: #d81b60;
+            --purple-dark: #4a148c;
+            --black-bg: #31002b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--black-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* خلفية غامقة جداً مع بلور */
+        .fixed-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #000000 10%, #4a148c 40%, #d81b60 100%);
+            z-index: -2;
+        }
+
+        .blur-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        /* شاشة الدخول */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: 0000;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 20px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 85%;
+            max-width: 350px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 20px 0;
+            border: none;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .btn-main {
+            background: linear-gradient(to right, #ff4081, #7b1fa2);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+        }
+
+        /* المحتوى */
+        #main-content {
+            display: none;
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            background: linear-gradient(to left, #ff85a2, #bc95e4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* البطاقات الزجاجية */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            width: 90%;
+            max-width: 360px;
+            padding: 35px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .card p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin: 0;
+            color: #fff;
+        }
+
+        /* شريط الاسم المقطوع */
+        .name-tag {
+            background: #f8f8f8;
+            color: #222;
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 25px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px dashed #555;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .name-tag::before, .name-tag::after {
+            content: '📌';
+            position: absolute;
+            top: -12px;
+            font-size: 14px;
+        }
+        .name-tag::before { left: -8px; }
+        .name-tag::after { right: -8px; }
+
+        /* زر احتفل مجدداً */
+        .re-celebrate {
+            margin-top: 30px;
+            margin-bottom: 60px;
+            background: transparent;
+            border: 2px solid #ff85a2;
+            color: #ff85a2;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .re-celebrate:active {
+            transform: scale(0.9);
+            background: rgba(255, 133, 162, 0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="fixed-background"></div>
+    <div class="blur-layer"></div>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 style="color: #ff85a2;">بوابة المفاجأة 🌸</h2>
+            <input type="text" id="passInput" placeholder="15-1">
+            <br>
+            <button class="btn-main" onclick="checkPass()">دخول</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <h1>عيد ميلاد سعيد يا أحلى ميادة ✨</h1>
+        
+        <div class="cards-container" id="cards-list"></div>
+
+        <button class="re-celebrate" onclick="triggerConfetti()">🎉 احتفل مجدداً</button>
+    </div>
+
+    <script>
+        const messages = [
+            { sender: "Morita", text: "Happy birthday my dear May you achieve all your dreams" },
+            { sender: "Ibrahim", text: "كل سنه و انتي طيبه يا مياده و عقبال 1902سنه و تحققي اللي نفسك فيه و ان شاءلله السنه الجايه تكوني ف الكليه اللي نفسك فيها" },
+            { sender: "Bosy", text: "كل سنه وانتِ طيبه يا كتكوتة وعام الهنا عليكِ" },
+            { sender: "Nada", text: "سنه سعيده عليكي يا مياده وكل سنه وانتي طيبة" },
+            { sender: "Sahar", text: "ـ احم احم اولا وليس اخرا احب اقولك كل سنة وانتي طيبة يا احلى ميادة في الدنيا دي كلها<br>ـ أن شاء الله عقبال المية سنة وتكوني وسطينا وبخير وسلامة<br>ـ happy birthday mayada" },
+            { sender: "Remas", text: "كل سنة وانتي طيبة وبخير يا أحلى مياده وعقبال 100 سنة وانتي بخير وتحققي كل اللي بتتمنيه وربنا يعوضك خير على أي حاجة خسرتيها وخليكي عارفة إن ربنا دايما بيوفقنا للخير" },
+            { sender: "Farida", text: "هاي maybe we don't know each other بس طالما انتي بمثابة اخت كبيره لبيبو و أنه بيحكيلي عنك كتير فواضح انك حاااااجههه كبييييييرررررههههههههه جوي جوي و طالما انتي حاجه كبيره اوي لاخويا التؤام سو انتي بالنسبالي اختي الكبيره و اكتر كمان مش هرغي كتير have a nice day , best wishes" },
+            { sender: "Scarlett", text: "ميادة، اسمك جميل اوي. كل سنة وانتِ طيبة وبخير وسعادة، عقبال المية سنة وان شاء الله تحققي كل الي نفسك فيه، وتكوني دايما سعيدة ومبسوطه Happy birthday to you" },
+            { sender: "Andrew", text: "كل سنه و انتي طيبه يا مياده و عقبال مليون سنه حلوه" },
+            { sender: "Madoo", text: "كل سنة و إنتِ طيبة يا ميادة وربنا يخليكي للبتحبيهم و يخليلك اللي بتحبيهم" },
+            { sender: "Logy(مالتيفيرس)", text: "كل سنه وانتي طيبه يا احلي مياده في الدنيا" },
+            { sender: "Saja", text: "كل سنه وانتي طيبه يا مياده وعقبال مليون سنه وان شاء الله تحققي حلمك وتخشي كلية احلامك" }
+        ];
+
+        function checkPass() {
+            let val = document.getElementById('passInput').value.trim();
+            const allowed = ["151", "15-1", "15/1", "١٥١", "١٥/١", "١٥-١"];
+            
+            if (allowed.includes(val)) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                render();
+                triggerConfetti(); // تظهر مرة واحدة عند الدخول
+            } else {
+                alert("رمز الدخول غير صحيح 🎈");
+            }
+        }
+
+        function render() {
+            const list = document.getElementById('cards-list');
+            messages.forEach(m => {
+                list.innerHTML += `
+                    <div class="card">
+                        <p>${m.text}</p>
+                        <div class="name-tag">${m.sender}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function triggerConfetti() {
+            // انفجار ورق ملون هادئ وجميل
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a2', '#bc95e4', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
